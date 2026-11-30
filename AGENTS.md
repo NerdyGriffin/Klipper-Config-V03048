@@ -98,6 +98,17 @@ This is a Klipper configuration for a Voron 0.2 (V0.3048) built around a BTT SKR
   `[servo wipeServo]` definition (`gpio29`) and the `_NW_BRUSH_VARS` / `NW_BUCKET_POS` overrides live in
   `nerdygriffin-macros.cfg`; `references/nozzlewiper.cfg` is archived.
 
+- Webcam (Arducam 12MP USB, mounted upside-down, no flip control): two services in a chain,
+  `nginx /webcam/` → `127.0.0.1:8080` `webcam-rotate.service` → `127.0.0.1:8084` ustreamer (crowsnest, `crowsnest.conf`).
+  - `webcam-rotate` (`~/webcam-rotate`, local git repo, own README) rotates every stream/snapshot JPEG 180° losslessly
+    with libturbojpeg (`libturbojpeg0`), so the `/webcam/?action=stream|snapshot` URLs are already upright.
+  - The Moonraker webcam entry (database, "USB Cam") must keep `rotation: 0`. Mainsail, KlipperScreen,
+    moonraker-timelapse and moonraker-obico all read it and would rotate a second time.
+  - `port:` in `crowsnest.conf` must stay `8084`; `8080` belongs to the proxy. ustreamer's `--rotate` flag only sets a
+    camera control this camera lacks, so do not reintroduce it.
+  - Logs: `journalctl -u webcam-rotate`. Lossless rotation needs a resolution that is a multiple of 16x8; every mode
+    this camera offers is.
+
 ## Hardware & Limits (V0.3048)
 
 - Serial Number: V0.3048
