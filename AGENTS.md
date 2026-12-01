@@ -100,7 +100,7 @@ This is a Klipper configuration for a Voron 0.2 (V0.3048) built around a BTT SKR
 
 - Webcam (Arducam 12MP USB, mounted upside-down, no flip control): two services in a chain,
   `nginx /webcam/` → `127.0.0.1:8080` `webcam-rotate.service` → `127.0.0.1:8084` ustreamer (crowsnest, `crowsnest.conf`).
-  - `webcam-rotate` (`~/webcam-rotate`, local git repo, own README) rotates every stream/snapshot JPEG 180° losslessly
+  - `webcam-rotate` (`~/webcam-rotate`, github.com/NerdyGriffin/webcam-rotate, own README) rotates every stream/snapshot JPEG 180° losslessly
     with libturbojpeg (`libturbojpeg0`), so the `/webcam/?action=stream|snapshot` URLs are already upright.
   - The Moonraker webcam entry (database, "USB Cam") must keep `rotation: 0`. Mainsail, KlipperScreen,
     moonraker-timelapse and moonraker-obico all read it and would rotate a second time.
